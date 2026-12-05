@@ -175,28 +175,6 @@ details summary {
 )
 
 
-# ========== ログイン ==========
-def _check_password() -> bool:
-    if st.session_state.get("authed"):
-        return True
-    try:
-        expected = st.secrets["auth"]["password"]
-    except Exception:
-        expected = "winter2026"
-    pw = st.text_input("パスワード", type="password")
-    if st.button("ログイン"):
-        if pw == expected:
-            st.session_state["authed"] = True
-            st.rerun()
-        else:
-            st.error("パスワードが違います")
-    return False
-
-
-if not _check_password():
-    st.stop()
-
-
 # ========== メイン ==========
 st.title("2026 冬期講習 シフト最適化")
 
